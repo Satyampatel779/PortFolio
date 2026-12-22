@@ -7,3 +7,9 @@ resume/*.pdf
 
 # Job-tailored resumes stay local: they're per-application and this repo is a public website
 resume/tailored/
+
+# Private working notes and checkpoints (Kiro steering): never publish
+.kiro/
+
+# Local copies of the resume (the site serves assets/Satyam_Patel_Resume.pdf)
+/Satyam_Patel_AI_Engineer_Resume*

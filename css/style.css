@@ -1472,6 +1472,8 @@ section[id], #hero { scroll-margin-top: 84px; }
 .projects__featured .project:nth-child(4) { --pa: #f472b6; }
 .projects__featured .project:nth-child(5) { --pa: #6366f1; }
 .projects__featured .project:nth-child(6) { --pa: #fbbf24; }
+.projects__featured .project:nth-child(7) { --pa: #2dd4bf; }
+.projects__featured .project:nth-child(8) { --pa: #fb923c; }
 .project::after {
   content: "";
   position: absolute; top: 0; left: 12%; right: 12%; height: 2px;
