@@ -45,8 +45,11 @@
   \textbf{#1}\par
   \ifx&#3&#2\else\href{#3}{\underline{#2}}\fi\par}
 % \edu{School}{Date}{Program}{Location}
+% \projline{Name}{Stack}{URL}   name and stack on one line
+\newcommand{\projline}[3]{\Needspace{3\baselineskip}%
+  \textbf{#1}\ \ \ifx&#3&#2\else\href{#3}{\underline{#2}}\fi\par}
 \newcommand{\edu}[4]{\textbf{#1}\hfill\textbf{#2}\par\textit{#3}\hfill\textit{#4}\par}
-\newcommand{\gap}{\vspace{3.5pt}}
+\newcommand{\gap}{\vspace{2.5pt}}
 \newcommand{\skill}[2]{\item \textbf{#1}: #2}
 
 %===============================================================================
@@ -57,7 +60,6 @@
   {\fontsize{24}{26}\selectfont Satyam Patel}\\[4pt]
   437-757-7717\ \ $|$\ \
   \href{mailto:Satyampatel779@gmail.com}{\underline{Satyampatel779@gmail.com}}\ \ $|$\ \
-  Open to relocation\ \ $|$\ \
   \href{https://www.linkedin.com/in/satyampatel779/}{\underline{LinkedIn}}\ \ $|$\ \
   \href{https://github.com/Satyampatel779}{\underline{GitHub}}\ \ $|$\ \
   \href{https://satyampatel779.github.io/PortFolio/}{\underline{Portfolio}}
@@ -77,7 +79,7 @@ in Python, C\#, Node.js and SQL Server.
 \begin{itemize}
   \item Technical lead for four projects and a team of 10+: defined interface contracts and acceptance gates between modules,
         reviewed code with Claude Code, re-ran 100+ automated Python checks, wrote the owner's decision reports, and contributed
-        to a TypeScript website build
+        to a TypeScript website build.
   \item Designed an AI safety layer for medical and legal document work: a grounding rule and seven prompts (intake, chronology,
         medical review) for ChatGPT, Gemini and Claude that require a cited source for every fact; they were not rolled out to a team
   \item Built eight reusable Claude Skills and the CLAUDE.md file that governs AI coding agents in the repository, both merged into
@@ -91,7 +93,22 @@ in Python, C\#, Node.js and SQL Server.
   \item Ran isolated Docker environments (SQL Server 2022, .NET 7) to verify delete protection, and wrote Python checks against the
         app's design (47 tables, 702 columns) that found a migration defect blocking new database builds
   \item Led delivery of a confidential mobile app that the team deployed on Kubernetes; reviewed its login and access control and
-        wrote security recommendations
+        wrote security recommendations.
+\end{itemize}
+\gap
+\entry{Legal-Tech Startup (contract-related tax guidance)}{RAG Chatbot Developer}{Jan 2026 -- Aug 2026}{Remote - Part Time}
+\begin{itemize}
+  \item Built an end-to-end RAG chatbot (LangChain, PyTorch, Azure) that answers users' tax questions from 25,000+ documents in
+        Pinecone, with retrieval in under 1.5 seconds
+  \item Built fixed answering rules and automated tests that check answers against source documents for false or weak responses
+  \item Fine-tuned a language model on the startup's own data and deployed the chatbot in its live product for a small group of
+        early users, using test-driven development
+\end{itemize}
+\gap
+\entry{Computer Vision Startup (CCTV movement tracking)}{Computer Vision Data Specialist}{Dec 2025 -- Feb 2026}{Remote - Part Time}
+\begin{itemize}
+  \item Corrected 1,000+ difficult occlusion cases and realigned body keypoints across 10,000+ training images with in-house scripts
+  \item Contributed to a 22\% lower false-positive rate in models trained on the corrected data, as measured by the modeling team
 \end{itemize}
 \gap
 \entry{Conestoga College}{Graduate Research Assistant}{Jan 2024 -- Aug 2024}{Waterloo, ON}
@@ -101,37 +118,24 @@ in Python, C\#, Node.js and SQL Server.
         baseline CNN, reaching over 90\% accuracy on a held-out test set across multiple plant species and disease types
 \end{itemize}
 
-%------------------------------- STARTUP PROJECTS ------------------------------
-\section{Startup Projects}
-\entry{Legal-Tech Startup (contract-related tax guidance)}{RAG Chatbot Developer}{Jan 2026 -- Aug 2026}{Remote, part-time}
-\begin{itemize}
-  \item Built an end-to-end RAG chatbot (LangChain, PyTorch, Azure) that answers users' tax questions from 25,000+ documents in
-        Pinecone, with retrieval in under 1.5 seconds
-  \item Built fixed answering rules and automated tests that check answers against source documents for false or weak responses
-  \item Fine-tuned a language model on the startup's own data and deployed the chatbot in its live product for a small group of
-        early users, using test-driven development
-\end{itemize}
-\gap
-\entry{Computer Vision Startup (CCTV movement tracking)}{Computer Vision Data Specialist}{Dec 2025 -- Feb 2026}{Remote, part-time}
-\begin{itemize}
-  \item Corrected 1,000+ difficult occlusion cases and realigned body keypoints across 10,000+ training images with in-house scripts
-  \item Contributed to a 22\% lower false-positive rate in models trained on the corrected data, as measured by the modeling team
-\end{itemize}
-
 %----------------------------------- PROJECTS ----------------------------------
 \Needspace{7\baselineskip}
-\section{Selected Projects}
+\section{Projects}
+\textit{Seven of my 44 projects; more are on GitHub and in my portfolio.}\par
 \project{AssistDesk, IT Support Agent on Azure}{Microsoft Foundry, Azure AI Search, Azure Functions, MCP, Application Insights, GitHub Actions, Bicep}{https://github.com/Satyampatel779/assistdesk}
 \begin{itemize}
-  \item Designed and built a RAG support agent as a personal project, with infrastructure as code (Bicep) and CI/CD; it answers
-        from sample company policies and uses its own MCP server to create tickets, check their status and look up assets
+  \item Designed and built AssistDesk, a personal RAG support agent for employees with everyday IT questions and the IT service
+        desk supporting them. It answers from fictional company IT policies and uses its own MCP server to create tickets, check
+        ticket status, and look up device entitlements, with Bicep infrastructure as code and CI/CD.
   \item Measured accuracy with an automated 26-question test covering facts, sources and when to say ``I don't know''; 23 passed
         (88\%), and the pipeline is set to fail below 85\%
-  \item Screened every question with Azure AI Content Safety and Azure AI Language (logging only the type of personal data
-        found), and tracked requests, errors and P95 response times for the live demo in Application Insights
+  \item Screened every question with Azure AI Content Safety and Azure AI Language, logging only personal-data types. Used
+        Application Insights to diagnose a Content Safety configuration failure, fixed by routing calls to the Foundry resource,
+        and to identify retrieval times of 4.3--6.5 seconds within 7.6-second average end-to-end responses (11.3 seconds for the
+        slowest 5\%). Identified serverless cold starts as a cause of apparent hangs and warmed functions before demos.
 \end{itemize}
 \gap
-\project{Customer Churn Prediction, End-to-End ML}{scikit-learn, imbalanced-learn, MLflow, FastAPI, Docker, GitHub Actions}{https://github.com/Satyampatel779/churn-mlops}
+\projline{Customer Churn Prediction, End-to-End ML}{scikit-learn, imbalanced-learn, MLflow, FastAPI, Docker, GitHub Actions}{https://github.com/Satyampatel779/churn-mlops}
 \begin{itemize}
   \item Compared four models with 5-fold cross-validation on 7,043 customers, tracked in MLflow; the selected model reached 0.84
         ROC-AUC on held-out data and catches 73\% of churners
@@ -139,14 +143,14 @@ in Python, C\#, Node.js and SQL Server.
         served the model with FastAPI in Docker, with 12 tests, a quality gate, drift monitoring and weekly retraining
 \end{itemize}
 \gap
-\project{Country Analytics MCP Server}{Python, MCP, Docker, Azure Container Apps}{https://github.com/Satyampatel779/country-analytics-mcp}
+\projline{Country Analytics MCP Server}{Python, MCP, Docker, Azure Container Apps}{https://github.com/Satyampatel779/country-analytics-mcp}
 \begin{itemize}
   \item Built an MCP server with 8 tools that lets Claude and ChatGPT answer economics questions from three live public APIs
         (GraphQL and REST), stating the year, exchange rate and excluded countries behind each answer
   \item Matched countries by ISO code to reconcile inconsistent source naming and wrote tests that validate answers against the source APIs
 \end{itemize}
 \gap
-\project{Comparable-Sales Assistant, KV Capital AI Hackathon}{FastAPI, MongoDB Atlas, Llama 3.3, Streamlit, Docker}{https://github.com/Satyampatel779/KV-Comp-Analysis}
+\projline{Comparable-Sales Assistant, KV Capital AI Hackathon}{FastAPI, MongoDB Atlas, Llama 3.3, Streamlit, Docker}{https://github.com/Satyampatel779/KV-Comp-Analysis}
 \begin{itemize}
   \item Built a tool that finds, scores and explains comparable sales for real-estate underwriters, searching 120,000+ public
         Calgary property records by location (sale prices simulated)
@@ -154,14 +158,14 @@ in Python, C\#, Node.js and SQL Server.
         checker flags any citation or dollar figure not supported by the data (39 passing tests)
 \end{itemize}
 \gap
-\project{Multi-Agent Text-to-SQL Analyst}{LangGraph, Llama 3.3, FastAPI, Docker, n8n, MongoDB}{https://github.com/Satyampatel779/Multi-Agent-Text-to-SQL-System}
+\projline{Multi-Agent Text-to-SQL Analyst}{LangGraph, Llama 3.3, FastAPI, Docker, n8n, MongoDB}{https://github.com/Satyampatel779/Multi-Agent-Text-to-SQL-System}
 \begin{itemize}
   \item Built a three-agent system as a personal project that turns plain-English questions into SQL, runs the query, reads its own
         errors and retries up to three times, then explains the result
   \item Packaged as a Dockerized FastAPI service, later rebuilt as n8n workflows on MongoDB with result limits and Discord alerts
 \end{itemize}
 \gap
-\project{AI Content and Ad Automation}{n8n, Vertex AI (Gemini, Veo), FFmpeg}{}
+\projline{AI Content and Ad Automation}{n8n, Vertex AI (Gemini, Veo), FFmpeg}{}
 \begin{itemize}
   \item Built an n8n pipeline that turns one text prompt into a 12-scene video with clips, captions and narration, then uploads
         it to YouTube; polling and retry logic keep each clip under 3 minutes
@@ -169,7 +173,7 @@ in Python, C\#, Node.js and SQL Server.
         sample catalog in 38 seconds and switches brands by changing seven settings
 \end{itemize}
 \gap
-\project{LLM Reasoning with Reinforcement Learning}{PyTorch, TRL, Unsloth, LoRA}{https://huggingface.co/Satyamp777/Qwen-GRPO-Agent}
+\projline{LLM Reasoning with Reinforcement Learning}{PyTorch, TRL, Unsloth, LoRA}{https://huggingface.co/Satyamp777/Qwen-GRPO-Agent}
 \begin{itemize}
   \item Trained Qwen2.5-1.5B with GRPO on one 16\,GB GPU (4-bit quantization, LoRA) for 100 steps on 500 GSM8K problems,
         choosing GRPO over PPO to avoid separate critic and reward models; published the model on Hugging Face
@@ -195,16 +199,23 @@ in Python, C\#, Node.js and SQL Server.
 %---------------------------------- EDUCATION ----------------------------------
 \Needspace{6\baselineskip}
 \section{Education}
-\edu{University of Alberta}{Apr 2026}{Reinforcement Learning Specialization}{Canada}
-\vspace{3pt}
+\edu{University of Alberta}{Apr 2026}{Specialization, Reinforcement Learning}{Canada}
+\vspace{1.5pt}
 \edu{Conestoga College}{Dec 2025}{Post Graduate Program, Big Data Solution Architecture}{Kitchener, ON}
-\vspace{3pt}
+\vspace{1.5pt}
 \edu{Conestoga College}{Aug 2024}{Post Graduate Program, Artificial Intelligence and Machine Learning}{Waterloo, ON}
-\vspace{3pt}
+\vspace{1.5pt}
 \edu{Lovely Professional University}{Dec 2020}{Bachelor of Technology, Computer Science}{India}
 
 %-------------------------------- CERTIFICATIONS -------------------------------
 \section{Certifications}
-Microsoft: AI \& ML Engineering; Building Intelligent Troubleshooting Agents; Professional Program in AI. TCPS 2: CORE
+\begin{multicols}{2}
+\begin{itemize}
+  \item AI \& ML Engineering: Microsoft
+  \item Professional Program in AI: Microsoft
+  \item Building Intelligent Troubleshooting Agents: Microsoft
+  \item CORE: TCPS 2
+\end{itemize}
+\end{multicols}
 
 \end{document}

@@ -547,11 +547,13 @@
           <h3 class="project__title">AssistDesk — IT Support Agent on Azure</h3>
           <p class="project__tagline">RAG + MCP tools · measured accuracy · safety checks</p>
           <p class="project__desc">
-            A grounded IT support agent: it answers from company policy documents with Azure AI Search and uses its
-            own <strong>MCP server</strong> on Azure Functions to create tickets, check their status and look up devices.
-            Every question passes Content Safety and personal-data checks first. An automated 26-question test scored
-            <strong>23 of 26 (88%)</strong>, and the pipeline is set to fail below 85%. Monitored in Application Insights,
-            with infrastructure as code (Bicep) and CI/CD.
+            A grounded IT support agent for employees with everyday IT questions and the service desk that supports them.
+            It answers from fictional company IT policies with Azure AI Search and uses its own <strong>MCP server</strong>
+            on Azure Functions to create tickets, check ticket status and look up device entitlements. Every question passes
+            Content Safety and personal-data checks first. An automated 26-question test scored <strong>23 of 26 (88%)</strong>,
+            and the pipeline is set to fail below 85%. Application Insights traced a Content Safety configuration failure and
+            showed retrieval taking 4.3–6.5 s of a 7.6 s average response; serverless cold starts explained apparent hangs.
+            Infrastructure as code (Bicep) and CI/CD.
           </p>
           <div class="project__stack"><span>Microsoft Foundry</span><span>Azure AI Search</span><span>Azure Functions</span><span>MCP</span><span>Application Insights</span><span>Bicep</span></div>
           <div class="project__links">
